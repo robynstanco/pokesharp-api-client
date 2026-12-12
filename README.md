@@ -1,7 +1,7 @@
 # pokesharp-api-client
 ![Logo](/PokéSharp%20Api%20Client%20Logo.png)
 
-A C#/.NET 10 Api Client for [PokeApi](https://pokeapi.co/) generated with OpenApi. <br>
+A C#/.NET 10 Api Client for [PokeApi](https://pokeapi.co/) made with [OpenApi Generator](https://openapi-generator.tech/#try). <br>
 
 PokéSharp is an Api Client intended for C# Developers who want to interact with [PokeApi](https://pokeapi.co/).
 
