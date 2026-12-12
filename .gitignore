@@ -364,4 +364,4 @@ FodyWeavers.xsd
 # OpenApi
 /.openapi-generator
 /docs/scripts
-/api/openapi.yaml
+/api
