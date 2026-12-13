@@ -5,7 +5,7 @@ on:
     types: [published]
 
 env:
-  PROJECT_PATH: ../../src/PokeSharp/PokeSharp.csproj
+  PROJECT_PATH: src/PokeSharp/PokeSharp.csproj
   PACKAGE_OUTPUT_DIRECTORY: ${{ github.workspace }}/output
   NUGET_SOURCE_URL: "'https://nuget.pkg.github.com/robynstanco/index.json'"
 
