@@ -1,19 +1,29 @@
-# pokesharp-api-client
-A C#/.NET 10 Api Client for [PokeApi](https://pokeapi.co/) made with [OpenApi Generator](https://openapi-generator.tech/#try). <br>
+# pokésharp-api-client
+A C#/.NET 10 Api Client for [PokeApi](https://pokeapi.co/) generated with [OpenApi Generator](https://openapi-generator.tech/#try). <br>
 
-PokéSharp is an Api Client intended for C# Developers who want to interact with [PokeApi](https://pokeapi.co/).
+PokéSharp is intended for C# Developers who want to interact with [PokeApi](https://pokeapi.co/) in their C# Application (ie: Console App, Web Api).
 
-## Usage
+# Usage
 There are two ways to use the PokéSharp client:
 1. The latest released Nuget Package (recommended).
-2. Cloning the repository locally (for modifying/extending client).
+2. Cloning the repository locally (for modifying client).
 
-### Using the Nuget Package
+## Using the Nuget Package
 If you would like to use the PokéSharp Api Client as is, this is your simplest option.
 
-TODO
+1. Install the package to your C# Application via Nuget `todo`
+2. todo setup client
+3. todo client examples
 
-### Cloning the Repository to Modify the Client
-If you would like to extend/modify the client for your own, feel free.
+### Pagination
 
-TODO
+todo
+
+### Remember to Cache
+OpenApi Generator does not add caching by default, as it is a simple wrapper client for the Api. <br>
+
+It is important for developers consuming this client to remember to implement caching. <br>
+
+Caching resources is part of [PokeApi's Free Use Policy](https://pokeapi.co/v2#rules) and must be adhered to.
+
+### todo cloning modifying option
