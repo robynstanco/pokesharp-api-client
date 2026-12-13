@@ -16,6 +16,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      packages: write
     steps:
       - name: "Checkout"
         uses: actions/checkout@v6
@@ -46,4 +47,19 @@ jobs:
           dotnet nuget push "$PACKAGE_OUTPUT_DIRECTORY"/*.nupkg \
             --api-key "$NUGET_API_KEY" \
             --source "$NUGET_SOURCE_URL" \
+            --skip-duplicate
+
+      - name: "Publish package to GitHub Packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          github_packages_source="https://nuget.pkg.github.com/${GITHUB_REPOSITORY_OWNER}/index.json"
+          dotnet nuget add source "$github_packages_source" \
+            --name github \
+            --username "$GITHUB_REPOSITORY_OWNER" \
+            --password "$GITHUB_TOKEN" \
+            --store-password-in-clear-text
+          dotnet nuget push "$PACKAGE_OUTPUT_DIRECTORY"/*.nupkg \
+            --api-key "$GITHUB_TOKEN" \
+            --source github \
             --skip-duplicate
