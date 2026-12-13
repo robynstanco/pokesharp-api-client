@@ -22,7 +22,7 @@ todo
 ### Remember to Cache
 OpenApi Generator does not add caching by default, as it is a simple wrapper client for the Api. <br>
 
-It is important for developers consuming this client to remember to implement caching. <br>
+It is important for developers consuming this client in their application to remember to implement caching. <br>
 
 Caching resources is part of [PokeApi's Free Use Policy](https://pokeapi.co/v2#rules) and must be adhered to.
 
