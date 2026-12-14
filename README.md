@@ -14,17 +14,22 @@ If you would like to use the PokéSharp Api Client as is, this is your simplest 
 1. Install the package to your application via .NET CLI <br>
 `dotnet add package PokeSharp --version 1.0.6`
 2. todo setup client
-3. todo client examples
 
-### Pagination
+### Client Examples
 
 todo
 
-### Remember to Cache
+### Pagination Examples
+
+todo
+
+## Cloning and Modifying the Client
+
+todo
+
+## Remember to Cache
 OpenApi Generator does not add caching by default, as it is a simple wrapper client for the Api. <br>
 
 It is important for developers consuming this client in their application to remember to implement caching. <br>
 
 Caching resources is part of [PokeApi's Free Use Policy](https://pokeapi.co/v2#rules) and must be adhered to.
-
-## todo cloning modifying option
