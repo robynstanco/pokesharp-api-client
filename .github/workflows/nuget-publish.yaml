@@ -8,6 +8,8 @@ env:
   PROJECT_PATH: src/PokeSharp/PokeSharp.csproj
   PACKAGE_OUTPUT_DIRECTORY: ${{ github.workspace }}/output
   NUGET_SOURCE_URL: https://api.nuget.org/v3/index.json
+  GIT_USER_ID: ${{ github.repository_owner }}
+  GIT_REPO_ID: ${{ github.event.repository.name }}
 
 jobs:
   publish:
@@ -32,7 +34,8 @@ jobs:
           dotnet pack "$PROJECT_PATH" \
             --configuration Release \
             --output "$PACKAGE_OUTPUT_DIRECTORY" \
-            -p:PackageVersion="$package_version"
+            -p:PackageVersion="$package_version" \
+            -p:RepositoryUrl="https://github.com/${GIT_USER_ID}/${GIT_REPO_ID}.git"
 
       - name: "Authenticate with NuGet.org"
         id: nuget-login
