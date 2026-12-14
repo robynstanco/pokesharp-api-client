@@ -1,4 +1,4 @@
-name: "Publish to NuGet Gallery"
+name: "Publish to NuGet and GitHub"
 
 on:
   release:
@@ -11,7 +11,7 @@ env:
 
 jobs:
   publish:
-    name: "Publish to NuGet Gallery"
+    name: "Publish to NuGet"
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -40,7 +40,7 @@ jobs:
         with:
           user: ${{ vars.NUGET_USER }}
 
-      - name: "Publish package"
+      - name: "Publish package to Nuget"
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |

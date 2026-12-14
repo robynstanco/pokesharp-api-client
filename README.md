@@ -5,13 +5,14 @@ PokéSharp is intended for C# Developers who want to interact with [PokeApi](htt
 
 # Usage
 There are two ways to use the PokéSharp client:
-1. The latest released Nuget Package (recommended).
+1. The latest released [Nuget Package](https://www.nuget.org/packages/PokeSharp/) (recommended).
 2. Cloning the repository locally (for modifying client).
 
 ## Using the Nuget Package
 If you would like to use the PokéSharp Api Client as is, this is your simplest option.
 
-1. Install the package to your C# Application via Nuget `todo`
+1. Install the package to your application via .NET CLI <br>
+`dotnet add package PokeSharp --version 1.0.6`
 2. todo setup client
 3. todo client examples
 
@@ -26,4 +27,4 @@ It is important for developers consuming this client in their application to rem
 
 Caching resources is part of [PokeApi's Free Use Policy](https://pokeapi.co/v2#rules) and must be adhered to.
 
-### todo cloning modifying option
+## todo cloning modifying option
