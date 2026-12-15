@@ -3,6 +3,8 @@ A C#/.NET 10 Api Client for [PokeApi](https://pokeapi.co/) generated with [OpenA
 
 PokéSharp is intended for C# Developers who want to interact with [PokeApi](https://pokeapi.co/) in their C# Application (ie: Console App, Web Api).
 
+[![NuGet](https://img.shields.io/nuget/v/PokeSharp)](https://www.nuget.org/packages/PokeSharp/)
+
 # Usage
 There are two ways to use the PokéSharp client:
 1. The latest released [Nuget Package](https://www.nuget.org/packages/PokeSharp/) (recommended).
