@@ -12,7 +12,7 @@ There are two ways to use the PokéSharp client:
 If you would like to use the PokéSharp Api Client as is, this is your simplest option.
 
 1. Install the package to your application via .NET CLI <br>
-`dotnet add package PokeSharp --version 1.0.6`
+`dotnet add package PokeSharp --version 1.1.1`
 2. todo setup client
 
 ### Client Examples
