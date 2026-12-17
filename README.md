@@ -29,7 +29,7 @@ If you would like to use the PokéSharp Api Client as is, this is your simplest 
     {
         options.AddApiHttpClients(client =>
         {
-            client.BaseAddress = new Uri(ClientUtils.BASE_ADDRESS
+            client.BaseAddress = new Uri(ClientUtils.BASE_ADDRESS);
         }, clientBuilder =>
         {
             clientBuilder
