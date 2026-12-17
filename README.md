@@ -23,8 +23,23 @@ If you would like to use the PokéSharp Api Client as is, this is your simplest 
 1. Install the package to your C# Application via .NET CLI or PMC: <br>
     a. .NET CLI: `dotnet add package PokeSharp --version 1.1.1`<br>
     b. PMC: `NuGet\Install-Package PokeSharp -Version 1.1.1`
-2. todo setup client
-
+2. Configure the client while building your application:
+    ```csharp
+    builder.ConfigureApi(options =>
+    {
+        options.AddApiHttpClients(client =>
+        {
+            client.BaseAddress = new Uri(ClientUtils.BASE_ADDRESS
+        }, clientBuilder =>
+        {
+            clientBuilder
+                .AddTimeoutPolicy(TimeSpan.FromSeconds(5))
+                .AddCircuitBreakerPolicy(10, TimeSpan.FromSeconds(30));
+        });
+    });
+    ```
+3. You are ready to use the PokéSharp Api Client! See below for dependency injection examples.
+    
 ### Client Examples
 
 todo
