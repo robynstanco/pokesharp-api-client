@@ -42,11 +42,51 @@ If you would like to use the PokéSharp Api Client as is, this is your simplest 
     
 ### Client Examples
 
-todo
+By default, OpenApi Generator groups endpoints into separate Api classes based on the specifications tags. <br>
+
+For example [PokéApi](https://pokeapi.co/) provides Berries, Pokémon, Locations, etc. The generated client will have an interface for each you can inject into your application such as `IBerriesApi`, `IPokemonApi`, and `ILocationsApi`. This allows developers to only inject the groups they want to interact with.<br>
+
+Below is an example using the `IPokemonApi` to get a Pokémon by id with `IMemoryCache` resource caching. <br>
+```csharp
+using Microsoft.Extensions.Caching.Memory;
+using PokedexLite.Api.Services.Interfaces;
+using PokeSharp.Api;
+using PokeSharp.Model;
+
+namespace PokedexLite.Api.Services.Implementations;
+
+public class PokemonApiClientService(IPokemonApi pokemonApi, IMemoryCache cache) : IPokemonApiClientService
+{
+    private readonly IPokemonApi _pokemonApi = pokemonApi ?? throw new ArgumentNullException(nameof(pokemonApi));
+
+    private readonly IMemoryCache _cache = cache ?? throw new ArgumentNullException(nameof(cache));
+
+    public async Task<PokemonDetail?> GetPokemon(string id)
+    {
+        var cacheKey = $"pokemon:{id}";
+
+        var pokemonApiResponse = await _cache.GetOrCreateAsync(cacheKey, async entry =>
+        {
+            entry.SetSlidingExpiration(TimeSpan.FromSeconds(30))
+            .SetAbsoluteExpiration(TimeSpan.FromMinutes(5))
+            .SetPriority(CacheItemPriority.High)
+            .SetSize(2048);
+
+            return await _pokemonApi.PokemonRetrieveOrDefaultAsync(id); // Calling the Api Client => PokeApi here!
+        });
+
+        var pokemonDetail = pokemonApiResponse?.Ok(); // Deserialize response!
+
+        return pokemonDetail;
+    }
+}
+```
 
 ### Pagination Examples
 
-todo
+The [PokéApi](https://pokeapi.co/) also contains lots of helpful paginated endpoints. Below are some examples of paginated endpoints from the same Api.<br>
+
+TODO
 
 ## Cloning and Modifying the Client
 
@@ -55,6 +95,6 @@ todo
 ## Remember to Cache
 OpenApi Generator does not add caching by default, as it is a simple wrapper client for the Api. <br>
 
-It is important for developers consuming this client in their application to remember to implement caching. <br>
+It is important for developers consuming this client in their application to remember to [implement caching](https://learn.microsoft.com/en-us/dotnet/core/extensions/caching). <br>
 
 Caching resources is part of [PokéApi's Free Use Policy](https://pokeapi.co/v2#rules) and must be adhered to.
