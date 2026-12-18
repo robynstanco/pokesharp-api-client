@@ -68,9 +68,9 @@ public class PokemonApiClientService(IPokemonApi pokemonApi, IMemoryCache cache)
         var pokemonApiResponse = await _cache.GetOrCreateAsync(cacheKey, async entry =>
         {
             entry.SetSlidingExpiration(TimeSpan.FromSeconds(30))
-            .SetAbsoluteExpiration(TimeSpan.FromMinutes(5))
-            .SetPriority(CacheItemPriority.High)
-            .SetSize(2048);
+                .SetAbsoluteExpiration(TimeSpan.FromMinutes(5))
+                .SetPriority(CacheItemPriority.High)
+                .SetSize(2048);
 
             return await _pokemonApi.PokemonRetrieveOrDefaultAsync(id); // Calling the Api Client => PokeApi here!
         });
