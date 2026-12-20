@@ -84,9 +84,42 @@ public class PokemonApiClientService(IPokemonApi pokemonApi, IMemoryCache cache)
 
 ### Pagination Examples
 
-The [PokéApi](https://pokeapi.co/) also contains lots of helpful paginated endpoints. Below are some examples of paginated endpoints from the same Api.<br>
+The [PokéApi](https://pokeapi.co/) also contains lots of helpful paginated endpoints. Below is an example of a paginated endpoint from the same Api.<br>
 
-TODO
+```csharp
+using Microsoft.Extensions.Caching.Memory;
+using PokedexLite.Api.Services.Interfaces;
+using PokeSharp.Api;
+using PokeSharp.Model;
+
+namespace PokedexLite.Api.Services.Implementations;
+
+public class PokemonApiClientService(IPokemonApi pokemonApi, IMemoryCache cache) : IPokemonApiClientService
+{
+    private readonly IPokemonApi _pokemonApi = pokemonApi ?? throw new ArgumentNullException(nameof(pokemonApi));
+
+    private readonly IMemoryCache _cache = cache?? throw new ArgumentNullException(nameof(cache));
+
+    public async Task<PaginatedPokemonSummaryList?> GetPokemon(int limit, int offset)
+    {
+        var cacheKey = $"pokemon:list:{limit}:{offset}";
+
+        var pokemonListApiResponse = await _cache.GetOrCreateAsync(cacheKey, async entry =>
+        {
+            entry.SetSlidingExpiration(TimeSpan.FromSeconds(30))
+             .SetAbsoluteExpiration(TimeSpan.FromMinutes(5))
+             .SetPriority(CacheItemPriority.High)
+             .SetSize(2048);
+
+            return await _pokemonApi.PokemonListOrDefaultAsync(limit, offset); // Calling the Api Client => PokeApi here!
+        });
+
+        var paginatedPokemonSummaryList = pokemonListApiResponse?.Ok(); // Deserialize response!
+
+        return paginatedPokemonSummaryList;
+    }
+}
+```
 
 ## Cloning and Modifying the Client
 
