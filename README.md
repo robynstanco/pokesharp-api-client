@@ -1,5 +1,3 @@
-![Project Logo](logo.png)
-
 # pokésharp-api-client
 A C#/.NET 10 Api Client for [PokéApi](https://pokeapi.co/) generated with [OpenApi Generator](https://openapi-generator.tech/#try). <br>
 
