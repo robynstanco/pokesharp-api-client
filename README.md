@@ -5,7 +5,8 @@ PokéSharp is intended for C# Developers who want to interact with [PokéApi](ht
 
 [![NuGet](https://img.shields.io/nuget/v/PokeSharp)](https://www.nuget.org/packages/PokeSharp/)
 [![Build and Publish](https://img.shields.io/github/actions/workflow/status/robynstanco/pokesharp-api-client/nuget-publish.yaml)](https://github.com/robynstanco/pokesharp-api-client/actions/workflows/nuget-publish.yaml)
-
+![GitHub Release Date](https://img.shields.io/github/release-date/robynstanco/pokesharp-api-client)
+![GitHub top language](https://img.shields.io/github/languages/top/robynstanco/pokesharp-api-client)
 
 # Prerequisites
 Install the following dependencies on your machine if you haven't already:
