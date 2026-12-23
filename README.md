@@ -42,7 +42,7 @@ If you would like to use the PokéSharp Api Client as is, this is your simplest 
     
 ### Client Examples
 
-By default, [OpenApi Generator](https://openapi-generator.tech/#try) groups endpoints into separate `Api classes` based on the specifications `tags`. <br>
+By default, [OpenApi Generator](https://openapi-generator.tech/#try) groups endpoints into separate Api classes based on the specifications `tags`. <br>
 
 For example [PokéApi](https://pokeapi.co/) provides Berries, Pokémon, Locations, etc. The generated client will have an interface for each you can inject into your application such as `IBerriesApi`, `IPokemonApi`, and `ILocationsApi`. This allows developers to only inject the groups they want to interact with. See Api Classes for all available endpoint groups. For an extensive list of all of the grouped endpoints see [here](https://pokeapi.co/v2/openapi).<br>
 
