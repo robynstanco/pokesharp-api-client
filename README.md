@@ -1,4 +1,5 @@
 # pokésharp-api-client
+
 A C#/.NET 10 Api Client for [PokéApi](https://pokeapi.co/) generated with [OpenApi Generator](https://openapi-generator.tech/#try). <br>
 
 PokéSharp is intended for C# Developers who want to interact with [PokéApi](https://pokeapi.co/) in their C# Application (ie: Console App, Web Api).
@@ -9,16 +10,19 @@ PokéSharp is intended for C# Developers who want to interact with [PokéApi](ht
 ![GitHub top language](https://img.shields.io/github/languages/top/robynstanco/pokesharp-api-client)
 
 # Prerequisites
+
 Install the following dependencies on your machine if you haven't already:
 1. [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) (includes runtimes and cli).
 2. [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) (Community is fine). 
 
 # Usage
+
 There are two ways to use the PokéSharp client:
 1. The latest released [Nuget Package](https://www.nuget.org/packages/PokeSharp/) (recommended).
-2. Cloning this repository locally (for modifying client).
+2. Cloning this repository locally (for modifying/re-generating the client).
 
 ## Using the Nuget Package
+
 If you would like to use the PokéSharp Api Client as is, this is your simplest option.
 
 1. Install the package to your C# Application via .NET CLI or PMC: <br>
@@ -39,13 +43,14 @@ If you would like to use the PokéSharp Api Client as is, this is your simplest 
         });
     });
     ```
-3. You are ready to use the PokéSharp Api Client! See below for dependency injection examples.
+
+You are ready to use the PokéSharp Api Client! See below for dependency injection examples.
     
 ### Client Examples
 
 By default, [OpenApi Generator](https://openapi-generator.tech/#try) groups endpoints into separate Api classes based on the specifications `tags`. <br>
 
-For example [PokéApi](https://pokeapi.co/) provides Berries, Pokémon, Locations, etc. The generated client will have an interface for each you can inject into your application such as `IBerriesApi`, `IPokemonApi`, and `ILocationsApi`. This allows developers to only inject the groups they want to interact with. See Api Classes for all available endpoint groups. For an extensive list of all of the grouped endpoints see [here](https://pokeapi.co/v2/openapi).<br>
+For example, [PokéApi](https://pokeapi.co/) provides Berries, Pokémon, Locations, etc. The generated client will have an interface for each you can inject into your application such as `IBerriesApi`, `IPokemonApi`, and `ILocationsApi`. This allows developers to only inject the groups they want to interact with. For an extensive list of all of the grouped endpoints see [here](https://pokeapi.co/v2/openapi).<br>
 
 Below is an example using the `IPokemonApi` to get a Pokémon by Id (or friendly name) with `IMemoryCache` resource caching. <br>
 
@@ -128,6 +133,7 @@ public class PokemonApiClientService(IPokemonApi pokemonApi, IMemoryCache cache)
 todo
 
 ## Remember to Cache
+
 OpenApi Generator does not add caching by default, as it is a simple wrapper client for the Api. <br>
 
 It is important for developers consuming this client in their application to remember to [implement caching](https://learn.microsoft.com/en-us/dotnet/core/extensions/caching). <br>
