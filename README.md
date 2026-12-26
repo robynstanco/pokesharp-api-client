@@ -2,16 +2,17 @@
 
 A C#/.NET 10 Api Client for [PokéApi](https://pokeapi.co/) generated with [OpenApi Generator](https://openapi-generator.tech/#try). <br>
 
-PokéSharp is intended for C# Developers who want to interact with [PokéApi](https://pokeapi.co/) in their C# Application (ie: Console App, Web Api).
+PokéSharp is intended for C# Developers who want to interact with [PokéApi](https://pokeapi.co/) in their C# Application (ie: Console App, ASP.NET Core Web Api).
 
 [![NuGet](https://img.shields.io/nuget/v/PokeSharp)](https://www.nuget.org/packages/PokeSharp/)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/PokeSharp)](https://www.nuget.org/stats/packages/PokeSharp?groupby=Version)
 [![Build and Publish](https://img.shields.io/github/actions/workflow/status/robynstanco/pokesharp-api-client/nuget-publish.yaml)](https://github.com/robynstanco/pokesharp-api-client/actions/workflows/nuget-publish.yaml)
 ![GitHub Release Date](https://img.shields.io/github/release-date/robynstanco/pokesharp-api-client)
 ![GitHub top language](https://img.shields.io/github/languages/top/robynstanco/pokesharp-api-client)
 
 # Prerequisites
 
-Install the following dependencies on your machine if you haven't already:
+Install the following dependencies on your machine:
 1. [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) (includes runtimes and cli).
 2. [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) (Community is fine). 
 
@@ -26,8 +27,8 @@ There are two ways to use the PokéSharp client:
 If you would like to use the PokéSharp Api Client as is, this is your simplest option.
 
 1. Install the package to your C# Application via .NET CLI or PMC: <br>
-    a. .NET CLI: `dotnet add package PokeSharp --version 1.1.1`<br>
-    b. PMC: `NuGet\Install-Package PokeSharp -Version 1.1.1`
+    a. .NET CLI: `dotnet add package PokeSharp --version 1.2.0`<br>
+    b. PMC: `NuGet\Install-Package PokeSharp -Version 1.2.0`
 2. Configure the client while building your application:
     ```csharp
     builder.ConfigureApi(options =>
@@ -50,7 +51,7 @@ You are ready to use the PokéSharp Api Client! See below for dependency injecti
 
 By default, [OpenApi Generator](https://openapi-generator.tech/#try) groups endpoints into separate Api classes based on the specifications `tags`. <br>
 
-For example, [PokéApi](https://pokeapi.co/) provides Berries, Pokémon, Locations, etc. The generated client will have an interface for each you can inject into your application such as `IBerriesApi`, `IPokemonApi`, and `ILocationsApi`. This allows developers to only inject the groups they want to interact with. For an extensive list of all of the grouped endpoints see [here](https://pokeapi.co/v2/openapi).<br>
+For example, [PokéApi](https://pokeapi.co/) provides Berries, Pokémon, Locations, etc. The generated client has an interface for each you can inject into your application such as `IBerriesApi`, `IPokemonApi`, and `ILocationsApi`. This allows developers to only inject the groups they want to interact with. For an extensive list of all of the grouped endpoints see [here](https://pokeapi.co/v2/openapi).<br>
 
 Below is an example using the `IPokemonApi` to get a Pokémon by Id (or friendly name) with `IMemoryCache` resource caching. <br>
 
@@ -130,7 +131,17 @@ public class PokemonApiClientService(IPokemonApi pokemonApi, IMemoryCache cache)
 
 ## Cloning and Modifying the Client
 
-todo
+If you would like to modify the client, follow these steps on your local machine:
+
+1. Clone this repository to your desired workspace: <br>
+`git clone https://github.com/robynstanco/pokesharp-api-client`
+2. Install latest Java (JDK & JRE) which is needed for [OpenApi Generator](https://openapi-generator.tech/#try) CLI.
+3. Install [OpenApi Generator](https://openapi-generator.tech/#try) CLI with npm: <br>
+`npm install @openapitools/openapi-generator-cli -g`
+4. Re-generate the client using the [OpenApi Generator](https://openapi-generator.tech/#try) CLI: <br>
+`npx @openapitools/openapi-generator-cli generate -i ./openapi.yml -g csharp -o ./ --skip-validate-spec --global-property apiDocs=false,modelDocs=false,apiTests=false,modelTests=false --additional-properties=library=generichost,nullableReferenceTypes=true,packageName=PokeSharp,packageVersion=1.2.0,targetFramework=net10.0` <br>
+<strong>Note:</strong> these are all the command line properties used by the author of this repository. If you'd like to change how the client behaves, try modifying the [OpenApi Generator C# command properties](https://openapi-generator.tech/docs/generators/csharp/). 
+5. Use the newly generated client in your C# application!
 
 ## Remember to Cache
 
